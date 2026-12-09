@@ -1,0 +1,17 @@
+@media (min-width: 768px) {
+  main:is([data-transcribe-case], [data-project-case])
+    :is(.case-row, .page-inner__section-layout, .page-inner__solution-body):has(> :is(.page-inner__section-heading, .page-inner__solution-title) + *) {
+    display: grid;
+    grid-template-columns: minmax(0, calc((100% - var(--spacing-24)) * 436 / 1016)) minmax(0, 1fr);
+    column-gap: 92px;
+  }
+
+  .page-inner__list--dashed > li {
+    padding-inline-start: 0;
+  }
+
+  .page-inner__list--dashed > li::before {
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% + var(--spacing-28));
+  }
+}
