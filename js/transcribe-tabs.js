@@ -336,7 +336,7 @@
     }
     main.removeAttribute('aria-busy');
     positions.set(activeEntry, window.scrollY);
-    if (typeof window.ym === 'function') window.ym(114570812, 'hit', location.href, { title: document.title, referer: oldURL });
+    if (typeof window.ym === 'function') window.ym(90445744, 'hit', location.href, { title: document.title, referer: oldURL });
   }
 
   document.addEventListener('click', event => {
