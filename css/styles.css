@@ -1617,9 +1617,99 @@ a.card--project.interactive-card.is-click-pressed {
   margin: 0;
 }
 
-.page-inner__cover-media img {
+.page-inner__cover-media--video {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-inner__cover-media :is(img, video) {
   width: 100%;
   border-radius: var(--radius-card);
+}
+
+.page-inner__cover-media video {
+  grid-area: 1 / 1;
+  display: block;
+  height: auto;
+  background: var(--color-bg-small-block);
+}
+
+.page-inner__cover-toggle,
+.page-inner__cover-speed {
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.page-inner__cover-toggle {
+  position: relative;
+  grid-area: 1 / 1;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+}
+
+.page-inner__cover-toggle[aria-pressed="false"]::before,
+.page-inner__cover-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.page-inner__cover-toggle[aria-pressed="false"]::before {
+  content: "";
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 60%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.page-inner__cover-play-icon {
+  width: var(--spacing-28);
+  height: var(--spacing-28);
+  transform: translate(calc(-50% + 3px), -50%);
+  fill: currentColor;
+}
+
+.page-inner__cover-toggle[aria-pressed="true"] .page-inner__cover-play-icon {
+  display: none;
+}
+
+.page-inner__cover-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.page-inner__cover-speed {
+  position: absolute;
+  inset: auto var(--spacing-16) var(--spacing-16) auto;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-44);
+  height: var(--spacing-44);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.page-inner__cover-speed:hover,
+.page-inner__cover-speed:active {
+  color: var(--color-text-primary);
+}
+
+.page-inner__cover-speed:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 .page-inner__meta {
@@ -1712,7 +1802,8 @@ a.card--project.interactive-card.is-click-pressed {
     gap: 0;
   }
 
-  .page-inner__cover-media img {
+  .page-inner__cover-media :is(img, video),
+  .page-inner__cover-toggle {
     border-radius: var(--radius-card-lg);
   }
 

@@ -14,6 +14,8 @@
   const navs = [nav, document.querySelector('.project-nav--floating')].filter(Boolean);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileViewport = matchMedia('(max-width: 767px)');
+  const coverVideo = '.page-inner__cover-media--video video';
+  const coverRates = [1, 2, 0.5];
   // Samples of Smooth tab's spring (stiffness 420, damping 38) over 400 ms.
   const spring = [0, .09596, .28299, .47423, .63538, .75817, .84576, .90521, .94392,
     .96819, .98286, .99137, .99609, .99857, .99976, 1.00026, 1];
@@ -251,15 +253,49 @@
     mediaObserver?.disconnect();
     const videos = main.querySelectorAll('video[data-case-autoplay]');
     if (!videos.length || !('IntersectionObserver' in window) || reducedMotion.matches) return;
-    mediaObserver = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        mediaObserver.unobserve(target);
+        const isCover = target.matches(coverVideo);
+        if (!isIntersecting) {
+          if (isCover) target.pause();
+          continue;
+        }
+        if (!isCover) observer.unobserve(target);
         target.muted = target.defaultMuted;
-        target.play().catch(() => {});
+        target.play().then(() => {
+          if (isCover) observer.unobserve(target);
+        }).catch(() => {});
       }
     });
+    mediaObserver = observer;
     for (const video of videos) mediaObserver.observe(video);
+  }
+
+  main.addEventListener('click', event => {
+    const button = event.target.closest('.page-inner__cover-toggle, .page-inner__cover-speed');
+    if (!button) return;
+    const video = button.parentElement.querySelector(coverVideo);
+
+    if (button.classList.contains('page-inner__cover-speed')) {
+      const current = coverRates.indexOf(video.playbackRate);
+      video.playbackRate = coverRates[(current + 1) % coverRates.length];
+      const label = `${String(video.playbackRate).replace('.', ',')}x`;
+      button.textContent = label;
+      button.setAttribute('aria-label', `Скорость воспроизведения ${label}. Изменить скорость`);
+      return;
+    }
+
+    mediaObserver?.unobserve(video);
+    if (video.paused || video.ended) video.play().catch(() => {});
+    else video.pause();
+  });
+
+  for (const name of ['playing', 'pause', 'ended']) {
+    main.addEventListener(name, ({ target }) => {
+      if (!target.matches(coverVideo)) return;
+      const button = target.parentElement.querySelector('.page-inner__cover-toggle');
+      button.setAttribute('aria-pressed', String(!target.paused && !target.ended));
+    }, true);
   }
 
   async function navigate(route, url, { entry, from } = {}) {

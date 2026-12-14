@@ -29,11 +29,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=case-layouts-1">
+  <link rel="stylesheet" href="/css/styles.css?v=transcribe-video-1">
   <script src="/js/project-nav.js?v=project-nav-fade-4" defer></script>
   <link rel="stylesheet" href="/css/transcribe-tabs.css?v=18">
   <link rel="stylesheet" href="/css/transcribe-case-columns.css?v=1">
-  <script src="/js/transcribe-tabs.js?v=metrika-90445744" defer></script>
+  <script src="/js/transcribe-tabs.js?v=transcribe-video-1" defer></script>
   <script src="/js/pages-index-url.js"></script>
 </head>
 <body>
@@ -151,8 +151,15 @@
           </li>
         </ul>
 
-        <figure class="page-inner__cover-media">
-          <img src="/assets/img_transcribe_cover.webp" alt="Скриншоты приложения Transcribe на разных устройствах" width="1040" height="580">
+        <figure class="page-inner__cover-media page-inner__cover-media--video">
+          <video src="/assets/transcribe_cover.mp4?v=4" width="1920" height="1080" muted loop playsinline preload="metadata" data-case-autoplay aria-label="Демонстрация приложения Transcribe"></video>
+          <button class="page-inner__cover-toggle" type="button" aria-label="Воспроизведение видео Transcribe" aria-pressed="false">
+            <svg class="page-inner__cover-play-icon" viewBox="0 0 384 512" aria-hidden="true">
+              <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
+              <path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+            </svg>
+          </button>
+          <button class="page-inner__cover-speed" type="button" aria-label="Скорость воспроизведения 1x. Изменить скорость">1x</button>
         </figure>
 
         <dl class="page-inner__meta">
