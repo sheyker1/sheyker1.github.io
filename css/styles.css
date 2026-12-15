@@ -2274,6 +2274,10 @@ a.card--project.interactive-card.is-click-pressed {
   text-wrap: pretty;
 }
 
+.page-inner__copy--primary {
+  color: var(--color-text-primary);
+}
+
 @media (min-width: 768px) {
   .page-inner__section--solutions {
     gap: 0;

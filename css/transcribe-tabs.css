@@ -58,6 +58,10 @@
   display: flow-root;
 }
 
+.project-case-intro > .page-inner__title[tabindex="-1"]:focus {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .project-case-intro--entering > * {
     animation: project-case-enter 900ms ease;
