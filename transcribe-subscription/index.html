@@ -40,47 +40,112 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=case-copy-1">
+  <link rel="stylesheet" href="/css/styles.css?v=transcribe-results-player-1">
   <script src="/js/project-nav.js?v=project-nav-fade-4" defer></script>
   <link rel="stylesheet" href="/css/transcribe-tabs.css?v=19">
   <link rel="stylesheet" href="/css/transcribe-case-columns.css?v=1">
-  <script src="/js/transcribe-tabs.js?v=transcribe-video-1" defer></script>
+  <script src="/js/transcribe-tabs.js?v=transcribe-results-player-1" defer></script>
 <style data-transcribe-style>
 
 .subscription-case .sub-feature-section{margin-top:var(--spacing-120)}
 .subscription-case .sub-hints-media + .case-row{margin-top:var(--spacing-40)}
 .subscription-case [aria-labelledby="problem"] .page-inner__solution-item-text{text-wrap:wrap}
-.subscription-case .sub-table-wrap{margin-top:var(--spacing-32)}
-.subscription-case .sub-table th,.subscription-case .sub-table td{white-space:nowrap}
-.subscription-case .sub-table tbody th{white-space:normal}
-.subscription-case .sub-growth{color:var(--color-accent-primary)}
+.subscription-case .sub-results-overview > .sub-results-heading{margin-top:var(--spacing-60)}
+.subscription-case .sub-results-growth{margin-top:var(--spacing-20)}
+.subscription-case .sub-results-growth .page-inner__stats{padding-bottom:0}
+.subscription-case .sub-results-overview{row-gap:0}
+@media(min-width:768px){
+.subscription-case .sub-results-overview > :is(.page-inner__section-heading,.sub-results-heading,.sub-results-growth){grid-column:1 / -1}
+}
+@media (768px <= width < 1024px) {
+.subscription-case .sub-results-growth .page-inner__stats{flex-direction:column}
+}
+@media (1024px <= width < 1120px) {
+.subscription-case .sub-results-growth .page-inner__stat{gap:var(--spacing-12);padding-inline:var(--spacing-16)}
+}
 .subscription-case .sub-comparison{margin-top:var(--spacing-32)}
 .subscription-case .sub-comparison-title{margin:0 0 var(--spacing-8)}
 .subscription-case .sub-comparison-intro{margin:0 0 var(--spacing-24);font-size:var(--font-size-data);line-height:var(--line-height-relaxed)}
 .subscription-case .sub-comparison-table-wrap{padding-bottom:var(--spacing-12)}
+.subscription-case .sub-comparison-table{table-layout:fixed}
+.subscription-case .sub-comparison-table thead th:first-child{width:46%}
+.subscription-case .sub-comparison-table :is(th, td):last-child{padding-inline-end:var(--spacing-12)}
+.sub-comparison-period {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+.sub-period-help {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 var(--spacing-24);
+  inline-size: var(--spacing-24);
+  block-size: var(--spacing-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-icon-subtle);
+  font: inherit;
+  cursor: pointer;
+}
+.sub-period-help::before {
+  content: "";
+  inline-size: var(--spacing-16);
+  block-size: var(--spacing-16);
+  background-color: currentColor;
+  mask: url("/assets/icon_info_heroicons_16_solid.svg") center / contain no-repeat;
+}
+.sub-period-help:is(:hover, :focus-visible) {
+  color: var(--color-text-primary);
+}
+.sub-period-help:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.sub-period-popover {
+  display: none;
+  position: fixed;
+  inset: auto;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - var(--spacing-24));
+  margin: 0;
+  padding: var(--spacing-16) var(--spacing-20);
+  border: 0;
+  border-radius: var(--spacing-16);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+.sub-period-popover:popover-open {
+  display: grid;
+  gap: var(--spacing-2);
+}
 .subscription-case .sub-comparison-value{display:block;white-space:nowrap}
 .subscription-case .sub-comparison-bar{display:block;width:100%;min-width:88px;height:var(--size-scrollbar);margin-top:var(--spacing-8);border-radius:var(--radius-pill);background:var(--color-border-secondary);overflow:hidden}
 .subscription-case .sub-comparison-bar span{display:block;height:100%;border-radius:inherit;background:var(--color-data-neutral)}
 .subscription-case .sub-comparison-row--new .sub-comparison-after .sub-comparison-bar span{background:var(--color-accent-primary)}
 .subscription-case .sub-comparison-caption{margin-top:var(--spacing-24);font-size:var(--font-size-caption)}
-.subscription-case .sub-method{margin:var(--spacing-24) 0 0;padding:var(--spacing-24) 0 0;border-top:1px solid var(--color-border-secondary);color:var(--color-text-secondary);font-size:var(--font-size-caption);line-height:var(--line-height-relaxed)}
-.subscription-case .sub-method strong{color:inherit;font-weight:var(--font-weight-medium)}
-.subscription-case .sub-periods{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-24);margin-top:var(--spacing-32)}
-.subscription-case .sub-periods .page-inner__stat{align-items:flex-start}
-.subscription-case .sub-periods .page-inner__stat-text{gap:var(--spacing-8)}
+.subscription-case [aria-labelledby="measurement"]{gap:var(--spacing-80)}
+.subscription-case .sub-periods{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-16)}
+.subscription-case .sub-periods .page-inner__stat{align-items:flex-start;padding-inline:var(--spacing-32)}
+.subscription-case .sub-periods .page-inner__stat-text{row-gap:4px}
 .subscription-case .sub-periods .page-inner__stat-value{font-weight:var(--font-weight-regular)}
 .subscription-case .sub-periods .page-inner__stat-label{font-size:var(--font-size-caption);line-height:var(--line-height-relaxed)}
 @media(max-width:900px){
-.subscription-case .sub-comparison-table{min-width:620px;table-layout:fixed}
-.subscription-case .sub-comparison-table th:first-child,.subscription-case .sub-comparison-table td:first-child{width:300px}
+.subscription-case .sub-comparison-table{min-width:620px}
+.subscription-case .sub-comparison-table thead th:first-child{width:300px}
 }
 @media(max-width:767px){
+.subscription-case .case-solutions{padding-bottom:var(--spacing-60)}
+.subscription-case [aria-labelledby="measurement"]{gap:var(--spacing-60)}
 .subscription-case .sub-periods{grid-template-columns:1fr}
-.subscription-case .sub-table-wrap{margin-top:var(--spacing-28)}
+.subscription-case .sub-results-overview > .sub-results-heading{margin-top:var(--spacing-20)}
 .subscription-case .sub-feature-section{margin-top:calc(var(--spacing-40) + var(--spacing-32))}
 }
 
-@media(min-width:768px){.subscription-case .page-inner__stats{flex-wrap:wrap}.subscription-case .page-inner__stats > .page-inner__stat{flex-basis:280px}}
+@media(min-width:768px){.subscription-case .project-case-intro .page-inner__stats{flex-wrap:wrap}.subscription-case .project-case-intro .page-inner__stats > .page-inner__stat{flex-basis:280px}}
 .subscription-case .sub-channel-section{margin-top:160px}
 .subscription-case .sub-takeaway{margin-top:160px}
 @media(max-width:767px){.subscription-case .sub-channel-section{margin-top:100px}.subscription-case .sub-takeaway{margin-top:100px}}
@@ -180,7 +245,63 @@
 <section class="page__container card page-inner__section" aria-labelledby="task role"><div class="case-row"><h2 class="page-inner__section-heading" id="task">Задача</h2><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Увеличить число оформлений подписки: добавить тариф Business, упростить сравнение тарифов Pro и Business и встроить предложение в онбординг. После запуска – проверить изменение общего числа оформлений и их распределение между точками оформления подписки.</p></div></div><div class="case-row case-role-row"><h2 class="page-inner__solution-title" id="role">Мой вклад</h2><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Спроектировал новый экран подписки с тарифами Pro и Business, пояснениями к возможностям и выбором периода оплаты. Встроил предложение в онбординг и сравнил число оформлений и их распределение между точками оформления подписки до и после запуска.</p></div></div></section><section class="page__container card page-inner__section page-inner__section--solutions case-solutions" aria-labelledby="solutions-heading"><h2 class="page-inner__section-heading" id="solutions-heading">Решения</h2><article class="page-inner__solution-card case-solution" aria-labelledby="redesign"><figure class="page-inner__solution-media"><img loading="lazy" src="/assets/img_transcribe_сase_subscription_1.webp?v=d98a8b6c42" width="2080" height="2086" alt="Экран подписки до и после обновления"></figure><div class="page-inner__solution-body"><h3 class="page-inner__solution-title" id="redesign">Переработал предложение и выбор подписки</h3><div class="page-inner__solution-content case-solution-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">На прежнем экране пользователю предлагали только тариф Pro. В обновлённой версии объединил Pro и Business на одном экране, чтобы показать различия и помочь выбрать подходящий набор возможностей.</p><p class="page-inner__solution-item-text page-inner__copy--primary">Выбор периода оплаты вынес в нижнюю панель. Годовой вариант со скидкой сделал активным по умолчанию, чтобы сразу показать более выгодные условия и сократить путь до оформления. Месячная оплата при этом оставалась доступна.</p></div></div><section class="sub-feature-section" aria-labelledby="feature-hints"><figure class="page-inner__solution-media sub-hints-media"><img loading="lazy" src="/assets/img_transcribe_сase_subscription_2.webp" width="2080" height="1428" alt="Информационные окна с пояснениями возможностей тарифов"></figure><div class="case-row"><h4 class="page-inner__solution-title" id="feature-hints">Подсказки о возможностях</h4><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Для дополнительных возможностей тарифов добавил информационные окна с краткими пояснениями, чтобы не перегружать основной экран.</p></div></div></section></article>
 <article class="page-inner__solution-card case-solution" aria-labelledby="onboarding"><figure class="page-inner__solution-media"><img loading="lazy" src="/assets/img_transcribe_сase_subscription_3.webp" width="2080" height="1428" alt="Путь от запуска приложения через онбординг и экран подписки к списку транскриптов"></figure><div class="page-inner__solution-body"><h3 class="page-inner__solution-title" id="onboarding">Добавил предложение в онбординг</h3><div class="page-inner__solution-content case-solution-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Разместил экран подписки после двух вводных экранов онбординга – перед первым переходом к списку транскриптов. Так предложение стало частью первого запуска приложения, при этом пользователь мог закрыть экран и продолжить без оформления подписки.</p></div></div></article>
 <article class="page-inner__solution-card case-solution" aria-labelledby="measurement"><div class="page-inner__solution-body"><h3 class="page-inner__solution-title" id="measurement">Оценил изменения по данным аналитики</h3><div class="page-inner__solution-content case-solution-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Сопоставил отчёты Google Analytics за два периода: сравнил число оформлений с месячной и годовой оплатой и их распределение между точками оформления подписки.</p></div></div><div class="sub-periods"><div class="page-inner__stat"><div class="page-inner__stat-text"><span class="page-inner__stat-label">До изменений · высокий сезон</span><span class="page-inner__stat-value">24 августа 2024 – 8 февраля 2025</span></div></div><div class="page-inner__stat"><div class="page-inner__stat-text"><span class="page-inner__stat-label">После изменений · спад сезона</span><span class="page-inner__stat-value">8 февраля – 24 июля 2025</span></div></div></div></article>
-</section><section class="page__container card page-inner__section" aria-labelledby="results"><div class="case-row"><h2 class="page-inner__section-heading" id="results">Результат</h2><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Общее число оформлений выросло с <strong>4 084 до 5 530 – на 35%</strong>. Месячные оформления выросли на 33%, годовые – на 47%.</p></div></div><div class="case-table-card horizontal-scroll sub-table-wrap" role="region" aria-label="Сравнение числа оформлений" tabindex="0"><table class="case-table sub-table"><thead><tr><th scope="col">Оформления</th><th scope="col">До изменений</th><th scope="col">После изменений</th><th scope="col">Изменение</th></tr></thead><tbody><tr><th scope="row">Всего</th><td>4 084</td><td>5 530</td><td class="sub-growth">+35%</td></tr><tr><th scope="row">Месячные</th><td>3 441</td><td>4 582</td><td class="sub-growth">+33%</td></tr><tr><th scope="row">Годовые</th><td>643</td><td>948</td><td class="sub-growth">+47%</td></tr></tbody></table></div><p class="case-footnote">Google Analytics. Количество оформлений за указанные периоды.</p><article class="sub-channel-section" aria-labelledby="channel"><div class="case-row"><h3 class="page-inner__solution-title" id="channel">Онбординг стал основной точкой оформления подписки</h3><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">После изменений через онбординг оформили <strong>около 48% всех подписок</strong>. По числу оформлений он опередил боковое меню и остальные точки.</p><p class="page-inner__solution-item-text page-inner__copy--primary">При этом число оформлений в некоторых прежних точках сократилось: часть оформлений могла переместиться в новый сценарий.</p></div></div><div class="case-table-card sub-comparison" role="group" aria-labelledby="channel-comparison-title"><h4 class="page-inner__solution-title sub-comparison-title" id="channel-comparison-title">Сравнение до и после</h4><p class="sub-comparison-intro page-inner__copy--primary">Все точки оформления и изменение числа подписок между периодами.</p><div class="horizontal-scroll sub-comparison-table-wrap" role="region" aria-label="Сравнение точек оформления подписки" tabindex="0"><table class="case-table sub-comparison-table"><thead><tr><th scope="col">Точка оформления</th><th scope="col">До изменений</th><th scope="col">После изменений</th></tr></thead><tbody><tr class="sub-comparison-row--new"><th scope="row">Онбординг</th><td class="sub-comparison-before"><span class="sub-comparison-value">–</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:0.000%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">2 680</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:100.000%"></span></span></td></tr><tr><th scope="row">Боковое меню</th><td class="sub-comparison-before"><span class="sub-comparison-value">1 845</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:68.843%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">1 392</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:51.940%"></span></span></td></tr><tr><th scope="row">Экспорт</th><td class="sub-comparison-before"><span class="sub-comparison-value">793</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:29.590%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">628</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:23.433%"></span></span></td></tr><tr><th scope="row">Запись</th><td class="sub-comparison-before"><span class="sub-comparison-value">741</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:27.649%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">377</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:14.067%"></span></span></td></tr><tr><th scope="row">Редактирование в браузере</th><td class="sub-comparison-before"><span class="sub-comparison-value">570</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:21.269%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">323</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:12.052%"></span></span></td></tr><tr><th scope="row">Другое</th><td class="sub-comparison-before"><span class="sub-comparison-value">135</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:5.037%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">130</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:4.851%"></span></span></td></tr></tbody></table></div><p class="case-footnote sub-comparison-caption">До: 24 августа 2024 – 8 февраля 2025 · После: 8 февраля – 24 июля 2025. Источник: отчёт Google Analytics с разбивкой по точкам оформления подписки.</p><p class="sub-method"><strong>Об анализе:</strong> сравнивается число оформлений, а не конверсия. Периоды равны по длительности, но относятся к разным фазам спроса: первый – к росту и пику, второй – к сезонному спаду.</p></div></article><div class="case-row sub-takeaway"><h3 class="page-inner__solution-title" id="takeaway">Вывод</h3><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Одновременный выпуск нескольких обновлений не позволил оценить влияние каждого изменения отдельно. В следующих итерациях изменения стоит проверять поэтапно: запускать отдельное решение, собирать статистику и на её основе планировать следующий шаг.</p></div></div></section>
+</section><section class="page__container card page-inner__section" aria-labelledby="results"><div class="case-row sub-results-overview"><h2 class="page-inner__section-heading" id="results">Результат</h2>
+  <h3 class="page-inner__solution-title sub-results-heading">Рост числа оформлений</h3>
+
+<div class="sub-results-growth">
+  <ul class="page-inner__stats" role="list" aria-label="Рост числа оформлений подписок">
+    <li class="page-inner__stat">
+      <img class="page-inner__stat-icon" src="/assets/icon_arrow_up_68.svg" alt="" width="68" height="68" aria-hidden="true">
+      <div class="page-inner__stat-text">
+        <p class="page-inner__stat-value">+35%</p>
+        <p class="page-inner__stat-label">Все подписки</p>
+      </div>
+    </li>
+    <li class="page-inner__stat">
+      <img class="page-inner__stat-icon" src="/assets/icon_arrow_up_68.svg" alt="" width="68" height="68" aria-hidden="true">
+      <div class="page-inner__stat-text">
+        <p class="page-inner__stat-value">+33%</p>
+        <p class="page-inner__stat-label">Месячные</p>
+      </div>
+    </li>
+    <li class="page-inner__stat">
+      <img class="page-inner__stat-icon" src="/assets/icon_arrow_up_68.svg" alt="" width="68" height="68" aria-hidden="true">
+      <div class="page-inner__stat-text">
+        <p class="page-inner__stat-value">+47%</p>
+        <p class="page-inner__stat-label">Годовые</p>
+      </div>
+    </li>
+  </ul>
+  <p class="case-footnote">По сравнению с периодом до изменений</p>
+</div>
+</div><article class="sub-channel-section" aria-labelledby="channel"><div class="case-row"><h3 class="page-inner__solution-title" id="channel">Онбординг стал основной точкой оформления подписки</h3><div class="page-inner__solution-content case-copy">
+
+
+<p class="page-inner__solution-item-text page-inner__copy--primary">После изменений через онбординг оформили <strong>около 48% всех подписок</strong>. Остальные оформления распределились между прежними точками.</p></div></div><div class="case-table-card sub-comparison" role="group" aria-labelledby="channel-comparison-title"><h4 class="page-inner__solution-title sub-comparison-title" id="channel-comparison-title">Где оформляли подписку</h4>
+<p class="sub-comparison-intro page-inner__copy--primary">Доля от всех оформлений за каждый период</p><div class="horizontal-scroll sub-comparison-table-wrap" role="region" aria-label="Сравнение точек оформления подписки" tabindex="0"><table class="case-table sub-comparison-table">
+<thead><tr>
+  <th scope="col">Точка оформления</th>
+  <th scope="col" aria-label="До изменений">
+    <span class="sub-comparison-period"><span>До изменений</span>
+      <button class="sub-period-help" type="button" popovertarget="sub-period-before" aria-label="Период до изменений" aria-describedby="sub-period-before"></button>
+    </span>
+  </th>
+  <th scope="col" aria-label="После изменений">
+    <span class="sub-comparison-period"><span>После изменений</span>
+      <button class="sub-period-help" type="button" popovertarget="sub-period-after" aria-label="Период после изменений" aria-describedby="sub-period-after"></button>
+    </span>
+  </th>
+</tr></thead>
+<tbody><tr class="sub-comparison-row--new"><th scope="row">Онбординг</th><td class="sub-comparison-before"><span class="sub-comparison-value">–</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:0%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">48%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:48%"></span></span></td></tr><tr><th scope="row">Боковое меню</th><td class="sub-comparison-before"><span class="sub-comparison-value">45%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:45%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">25%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:25%"></span></span></td></tr><tr><th scope="row">Экспорт</th><td class="sub-comparison-before"><span class="sub-comparison-value">19%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:19%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">11%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:11%"></span></span></td></tr><tr><th scope="row">Запись</th><td class="sub-comparison-before"><span class="sub-comparison-value">18%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:18%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">7%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:7%"></span></span></td></tr><tr><th scope="row">Редактирование в браузере</th><td class="sub-comparison-before"><span class="sub-comparison-value">14%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:14%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">6%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:6%"></span></span></td></tr><tr><th scope="row">Другое</th><td class="sub-comparison-before"><span class="sub-comparison-value">3%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:3%"></span></span></td><td class="sub-comparison-after"><span class="sub-comparison-value">2%</span><span class="sub-comparison-bar" aria-hidden="true"><span style="width:2%"></span></span></td></tr></tbody></table></div><p class="case-footnote sub-comparison-caption">По данным Google Analytics. Периоды равны по длительности и приходятся на разные фазы спроса.</p>
+<div class="sub-period-popover" id="sub-period-before" popover="auto" role="tooltip">
+  <strong>Высокий сезон</strong>
+  <span>24 августа 2024 – 8 февраля 2025</span>
+</div>
+<div class="sub-period-popover" id="sub-period-after" popover="auto" role="tooltip">
+  <strong>Спад сезона</strong>
+  <span>8 февраля – 24 июля 2025</span>
+</div>
+</div></article><div class="case-row sub-takeaway"><h3 class="page-inner__solution-title" id="takeaway">Вывод</h3><div class="page-inner__solution-content case-copy"><p class="page-inner__solution-item-text page-inner__copy--primary">Одновременный выпуск нескольких обновлений не позволил оценить влияние каждого изменения отдельно. В следующих итерациях изменения стоит проверять поэтапно: запускать отдельное решение, собирать статистику и на её основе планировать следующий шаг.</p></div></div></section>
 
 
 <nav class="page__container card case-navigation" aria-label="Навигация по кейсам">

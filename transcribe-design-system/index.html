@@ -29,11 +29,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=case-copy-1">
+  <link rel="stylesheet" href="/css/styles.css?v=transcribe-results-player-1">
   <script src="/js/project-nav.js?v=project-nav-fade-4" defer></script>
   <link rel="stylesheet" href="/css/transcribe-tabs.css?v=19">
   <link rel="stylesheet" href="/css/transcribe-case-columns.css?v=1">
-  <script src="/js/transcribe-tabs.js?v=transcribe-video-1" defer></script>
+  <script src="/js/transcribe-tabs.js?v=transcribe-results-player-1" defer></script>
   <script src="/js/pages-index-url.js"></script>
 </head>
 <body>
@@ -445,23 +445,27 @@
 
         <article class="page-inner__solution-card page-inner__solution-card--component-showcase">
           <figure
-            class="page-inner__solution-media"
+            class="page-inner__solution-media page-inner__cover-media page-inner__cover-media--video"
             role="region"
             aria-label="Видео витрины компонентов в коде"
           >
             <video
+              src="/assets/ds-transcribe-hd-small.mp4"
               width="1040"
               height="590"
               data-case-autoplay
               muted
               loop
               playsinline
-              webkit-playsinline
-              controls
-              preload="none"
-            >
-              <source src="/assets/ds-transcribe-hd-small.mp4" type="video/mp4">
-            </video>
+              preload="metadata"
+            ></video>
+            <button class="page-inner__cover-toggle" type="button" aria-label="Воспроизведение видео витрины компонентов" aria-pressed="false">
+              <svg class="page-inner__cover-play-icon" viewBox="0 0 384 512" aria-hidden="true">
+                <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
+                <path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+              </svg>
+            </button>
+            <button class="page-inner__cover-speed page-inner__cover-speed--filled" type="button" aria-label="Скорость воспроизведения 1x. Изменить скорость">1x</button>
           </figure>
 
           <div class="page-inner__solution-body">

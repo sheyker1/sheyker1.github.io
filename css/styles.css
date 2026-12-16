@@ -1707,6 +1707,20 @@ a.card--project.interactive-card.is-click-pressed {
   color: var(--color-text-primary);
 }
 
+.page-inner__cover-speed--filled {
+  color: var(--color-text-primary);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.page-inner__cover-speed--filled {
+  background: rgb(0 0 0 / 20%);
+}
+
+.page-inner__cover-speed--filled:hover {
+  background: rgb(0 0 0 / 60%);
+}
+
 .page-inner__cover-speed:focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
@@ -2947,15 +2961,17 @@ a.card--project.interactive-card.is-click-pressed {
 }
 
 .page-inner__solution-card--component-showcase .page-inner__solution-media {
-  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-card);
-  line-height: 0;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+}
+
+.page-inner__solution-card--component-showcase .page-inner__cover-media--video {
+  margin-bottom: var(--spacing-24);
 }
 
 .page-inner__solution-card--component-showcase .page-inner__solution-media video {

@@ -53,6 +53,89 @@
   const lerp = (from, to, progress) => from + (to - from) * progress;
   const clamp = (value, max) => Math.min(Math.max(0, max), Math.max(0, value));
 
+  if (routes.includes('/transcribe-subscription/')) {
+    let activePeriod = null;
+    let periodCloseTimer = 0;
+    const periodButton = '.sub-period-help';
+
+    function closePeriod() {
+      if (activePeriod?.popover.matches(':popover-open')) activePeriod.popover.hidePopover();
+      activePeriod = null;
+    }
+
+    function showPeriod(button) {
+      const popover = document.getElementById(button.getAttribute('popovertarget'));
+      if (!popover?.showPopover) return;
+      clearTimeout(periodCloseTimer);
+      if (activePeriod?.button !== button) closePeriod();
+      if (!popover.matches(':popover-open')) {
+        popover.showPopover();
+        activePeriod = { button, popover, pinned: false };
+      }
+      positionPeriod();
+      return activePeriod;
+    }
+
+    function positionPeriod() {
+      if (!activePeriod?.popover.matches(':popover-open')) return;
+      const { button, popover } = activePeriod;
+      // The popover lives above the scrollable table and stays inside the viewport.
+      const gap = 8;
+      const anchor = button.getBoundingClientRect();
+      const { width, height } = popover.getBoundingClientRect();
+      const viewport = document.documentElement;
+      const scrollArea = button.closest('.sub-comparison-table-wrap').getBoundingClientRect();
+      if (anchor.bottom <= 0 || anchor.top >= viewport.clientHeight ||
+          anchor.right <= scrollArea.left || anchor.left >= scrollArea.right) {
+        if (!button.matches(':focus-visible')) closePeriod();
+        return;
+      }
+      const left = gap + clamp(anchor.left + anchor.width / 2 - width / 2 - gap, viewport.clientWidth - width - gap * 2);
+      const above = anchor.top - height - gap;
+      const top = above >= gap ? above : Math.min(anchor.bottom + gap, viewport.clientHeight - height - gap);
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function closePeriodAfterLeave() {
+      clearTimeout(periodCloseTimer);
+      periodCloseTimer = window.setTimeout(() => {
+        if (activePeriod && !activePeriod.pinned && !activePeriod.button.matches(':hover, :focus-visible') &&
+            !activePeriod.popover.matches(':hover')) closePeriod();
+      }, 160);
+    }
+
+    main.addEventListener('pointerover', event => {
+      const button = event.target.closest(periodButton);
+      if (event.pointerType === 'mouse' && button && !button.contains(event.relatedTarget)) showPeriod(button);
+    });
+    main.addEventListener('pointerout', event => {
+      const withinPeriod = event.target.closest('.sub-period-popover, .sub-period-help');
+      if (event.pointerType === 'mouse' && withinPeriod && !withinPeriod.contains(event.relatedTarget)) closePeriodAfterLeave();
+    });
+    main.addEventListener('focusin', event => {
+      if (event.target.matches(`${periodButton}:focus-visible`)) showPeriod(event.target);
+    });
+    main.addEventListener('focusout', event => {
+      if (event.target.matches(periodButton)) closePeriodAfterLeave();
+    });
+    main.addEventListener('click', event => {
+      const button = event.target.closest(periodButton);
+      if (!button || !('showPopover' in HTMLElement.prototype)) return;
+      event.preventDefault();
+      if (activePeriod?.button === button && activePeriod.pinned && activePeriod.popover.matches(':popover-open')) {
+        closePeriod();
+        return;
+      }
+      const period = showPeriod(button);
+      if (period) period.pinned = true;
+    });
+    main.addEventListener('scroll', positionPeriod, { capture: true, passive: true });
+    window.addEventListener('scroll', positionPeriod, { passive: true });
+    window.addEventListener('resize', positionPeriod, { passive: true });
+    document.addEventListener('transcribe:contentchange', closePeriod);
+  }
+
   function stopIndicator(item) {
     cancelAnimationFrame(item.animationFrame);
     item.animationFrame = 0;
